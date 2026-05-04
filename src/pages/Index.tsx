@@ -11,6 +11,7 @@ import InventoryForm from "@/components/inventory/InventoryForm";
 import { BarangInventaris, KategoriBarang } from "@/types/inventory";
 import { initialInventory } from "@/data/inventoryData";
 import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
 
 const Index = () => {
   const [inventory, setInventory] = useState<BarangInventaris[]>(initialInventory);
@@ -19,6 +20,14 @@ const Index = () => {
   const [filterKondisi, setFilterKondisi] = useState<string>("all");
   const [formOpen, setFormOpen] = useState(false);
   const [editItem, setEditItem] = useState<BarangInventaris | null>(null);
+
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("isLogin");
+    toast.success("Logout berhasil");
+    navigate("/login");
+  };
 
   const stats = useMemo(() => {
     const totalUnit = inventory.reduce((s, i) => s + i.jumlah, 0);
@@ -84,14 +93,23 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="border-b bg-card/80 backdrop-blur-sm sticky top-0 z-10">
-        <div className="container mx-auto px-6 py-4 flex items-center gap-3">
-          <div className="rounded-xl bg-primary p-2">
-            <Monitor className="h-6 w-6 text-primary-foreground" />
+        <div className="container mx-auto px-6 py-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="rounded-xl bg-primary p-2">
+              <Monitor className="h-6 w-6 text-primary-foreground" />
+            </div>
+
+            <div>
+              <h1 className="text-xl font-bold">Inventaris Lab Komputer</h1>
+              <p className="text-sm text-muted-foreground">
+                Sistem Informasi Pengelolaan Barang
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-xl font-bold">Inventaris Lab Komputer</h1>
-            <p className="text-sm text-muted-foreground">Sistem Informasi Pengelolaan Barang</p>
-          </div>
+
+          <Button variant="outline" onClick={handleLogout}>
+            Logout
+          </Button>
         </div>
       </header>
 
